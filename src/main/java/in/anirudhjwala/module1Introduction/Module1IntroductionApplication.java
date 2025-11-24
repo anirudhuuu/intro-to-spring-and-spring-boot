@@ -1,5 +1,6 @@
 package in.anirudhjwala.module1Introduction;
 
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -9,7 +10,9 @@ public class Module1IntroductionApplication implements CommandLineRunner {
 	final NotificationService notificationService;
 
 	// Constructor dependency injection (Preferred way)
-	public Module1IntroductionApplication(NotificationService notificationService) {
+	public Module1IntroductionApplication(
+			@Qualifier("smsNotif") NotificationService notificationService
+	) {
 		this.notificationService = notificationService;
 	}
 
